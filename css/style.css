@@ -146,3 +146,283 @@
 .stat-overdue {
   border-left-color: #dc2626;
 }
+
+/*  4. TASK CREATION FORM */
+.task-form {
+  background-color: var(--color-surface);
+  border: 1px solid var(--color-border);
+  border-radius: var(--radius-md);
+  padding: var(--space-lg);
+  box-shadow: var(--shadow-sm);
+}
+
+.form-group-box {
+  border: 1px solid var(--color-border);
+  border-radius: var(--radius-sm);
+  padding: var(--space-md);
+  margin: 0 0 var(--space-lg);
+  background-color: #f8fafc;
+}
+
+.form-group-box legend {
+  padding: 0 var(--space-xs);
+  font-weight: 700;
+  font-size: 0.95rem;
+  color: var(--color-dark);
+}
+
+.form-row {
+  display: grid;
+  grid-template-columns: 1fr;
+  gap: var(--space-md);
+}
+
+.form-field {
+  margin-bottom: var(--space-md);
+}
+
+.form-row .form-field {
+  margin-bottom: 0;
+}
+
+.form-field label {
+  display: block;
+  margin-bottom: 0.35rem;
+  font-weight: 600;
+  font-size: 0.9rem;
+  color: var(--color-text);
+}
+
+.form-field input[type="text"],
+.form-field input[type="date"],
+.form-field input[type="search"],
+.form-field select,
+.form-field textarea {
+  width: 100%;
+  padding: 0.65rem 0.85rem;
+  font-family: inherit;
+  font-size: 0.95rem;
+  color: var(--color-text);
+  background-color: var(--color-surface);
+  border: 1px solid var(--color-border);
+  border-radius: var(--radius-sm);
+  transition: border-color var(--transition), box-shadow var(--transition);
+}
+
+.form-field input:focus,
+.form-field select:focus,
+.form-field textarea:focus {
+  outline: none;
+  border-color: var(--color-primary);
+  box-shadow: 0 0 0 3px rgba(37, 99, 235, 0.15);
+}
+
+.form-field textarea {
+  resize: vertical;
+  min-height: 90px;
+}
+
+.form-checkbox {
+  display: flex;
+  align-items: center;
+  gap: var(--space-xs);
+  margin-top: var(--space-md);
+}
+
+.form-checkbox input[type="checkbox"] {
+  width: 1.1rem;
+  height: 1.1rem;
+  accent-color: var(--color-primary);
+  cursor: pointer;
+}
+
+.form-checkbox label {
+  font-size: 0.92rem;
+  font-weight: 500;
+  cursor: pointer;
+}
+
+.btn {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  padding: 0.65rem 1.25rem;
+  font-family: inherit;
+  font-size: 0.95rem;
+  font-weight: 600;
+  border: none;
+  border-radius: var(--radius-sm);
+  cursor: pointer;
+  transition: background-color var(--transition), transform var(--transition), box-shadow var(--transition);
+}
+
+.btn-primary {
+  width: 100%;
+  background-color: var(--color-primary);
+  color: #ffffff;
+}
+
+.btn-primary:hover,
+.btn-primary:focus {
+  background-color: var(--color-primary-hover);
+  outline: none;
+  box-shadow: var(--shadow-sm);
+}
+
+/* =========================================
+   5. TASK LIST, BADGES & ACTION BUTTONS
+   ========================================= */
+.table-wrapper {
+  width: 100%;
+  overflow-x: auto;
+  background-color: var(--color-surface);
+  border: 1px solid var(--color-border);
+  border-radius: var(--radius-md);
+  box-shadow: var(--shadow-sm);
+}
+
+.task-table {
+  width: 100%;
+  border-collapse: collapse;
+  min-width: 720px;
+  text-align: left;
+  font-size: 0.92rem;
+}
+
+.task-table thead {
+  background-color: #f8fafc;
+  border-bottom: 2px solid var(--color-border);
+}
+
+.task-table th {
+  padding: 0.85rem var(--space-md);
+  font-weight: 700;
+  font-size: 0.82rem;
+  text-transform: uppercase;
+  letter-spacing: 0.4px;
+  color: var(--color-text-muted);
+  white-space: nowrap;
+}
+
+.task-table td {
+  padding: 0.9rem var(--space-md);
+  border-bottom: 1px solid var(--color-border);
+  vertical-align: middle;
+}
+
+.task-table tbody tr {
+  transition: background-color var(--transition);
+}
+
+.task-table tbody tr:hover {
+  background-color: #f8fafc;
+}
+
+.task-table tbody tr:last-child td {
+  border-bottom: none;
+}
+
+.task-table input[type="checkbox"] {
+  width: 1.1rem;
+  height: 1.1rem;
+  accent-color: var(--color-primary);
+  cursor: pointer;
+}
+
+.task-title-cell {
+  font-weight: 600;
+  color: var(--color-dark);
+}
+
+/* Completed Task Row State */
+.task-completed {
+  background-color: #f8fafc;
+  color: var(--color-text-muted);
+}
+
+.task-completed .task-title-cell {
+  text-decoration: line-through;
+  color: var(--color-text-muted);
+}
+
+/* Priority & Status Badges (3 distinct colors each) */
+.badge {
+  display: inline-block;
+  padding: 0.25rem 0.65rem;
+  font-size: 0.78rem;
+  font-weight: 700;
+  border-radius: 999px;
+  white-space: nowrap;
+}
+
+/* Priority Badges */
+.priority-high {
+  background-color: #fee2e2;
+  color: #b91c1c;
+}
+
+.priority-medium {
+  background-color: #fef3c7;
+  color: #b45309;
+}
+
+.priority-low {
+  background-color: #e0f2fe;
+  color: #0369a1;
+}
+
+/* Status Badges */
+.status-pending {
+  background-color: #f1f5f9;
+  color: #475569;
+}
+
+.status-progress {
+  background-color: #ede9fe;
+  color: #6d28d9;
+}
+
+.status-completed {
+  background-color: #dcfce7;
+  color: #15803d;
+}
+
+/* Action Buttons (Distinct Edit & Delete) */
+.action-buttons {
+  display: flex;
+  gap: var(--space-xs);
+  white-space: nowrap;
+}
+
+.btn-edit,
+.btn-delete {
+  padding: 0.35rem 0.7rem;
+  font-size: 0.82rem;
+}
+
+.btn-edit {
+  background-color: #eff6ff;
+  color: var(--color-primary);
+  border: 1px solid #bfdbfe;
+}
+
+.btn-edit:hover,
+.btn-edit:focus {
+  background-color: var(--color-primary);
+  color: #ffffff;
+  outline: none;
+}
+
+.btn-delete {
+  background-color: #fef2f2;
+  color: #dc2626;
+  border: 1px solid #fecaca;
+}
+
+.btn-delete:hover,
+.btn-delete:focus {
+  background-color: #dc2626;
+  color: #ffffff;
+  outline: none;
+}
+
