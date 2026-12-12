@@ -5,278 +5,278 @@
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
   <title>TaskFlow - Personal Task Manager</title>
+  <link rel="stylesheet" href="css/style.css">
 </head>
 
 <body>
 
   <!-- A. Header and Navigation -->
-  <header>
-    <h1>TaskFlow</h1>
+  <header class="site-header">
+    <div class="container header-inner">
+      <h1 class="logo">TaskFlow</h1>
 
-    <nav aria-label="Main Navigation">
-      <ul>
-        <li><a href="#dashboard">Dashboard</a></li>
-        <li><a href="#my-tasks">My Tasks</a></li>
-        <li><a href="#categories">Categories</a></li>
-        <li><a href="#about">About</a></li>
-      </ul>
-    </nav>
+      <nav class="main-nav" aria-label="Main Navigation">
+        <ul class="nav-list">
+          <li><a href="#dashboard">Dashboard</a></li>
+          <li><a href="#my-tasks">My Tasks</a></li>
+          <li><a href="#categories">Categories</a></li>
+          <li><a href="#about">About</a></li>
+        </ul>
+      </nav>
 
-    <section aria-label="User Profile">
-      <h2>User Profile</h2>
-      <p>Welcome, <strong>Kussit</strong></p>
-      <p>Role: Bootcamp Student</p>
-    </section>
+      <section class="user-profile" aria-label="User Profile">
+        <h2 class="visually-hidden">User Profile</h2>
+        <p class="user-name">Welcome, <strong>Kussit</strong></p>
+        <p class="user-role">Bootcamp Student</p>
+      </section>
+    </div>
   </header>
-  <hr>
 
-  <main>
+  <main class="container main-layout">
     <!-- B. Dashboard Overview -->
-
-    <section id="dashboard">
+    <section id="dashboard" class="section-block dashboard-section">
       <h2>Dashboard Overview</h2>
-      <p>Here is a summary of your current task progress:</p>
+      <p class="section-subtitle">Here is a summary of your current task progress:</p>
 
-      <ul>
+      <ul class="stats-grid">
         <li>
-          <article>
+          <article class="stat-card">
             <h3>Total Tasks</h3>
-            <p><strong>15</strong></p>
+            <p class="stat-number"><strong>15</strong></p>
           </article>
         </li>
         <li>
-          <article>
+          <article class="stat-card stat-completed">
             <h3>Completed Tasks</h3>
-            <p><strong>7</strong></p>
+            <p class="stat-number"><strong>7</strong></p>
           </article>
         </li>
         <li>
-          <article>
+          <article class="stat-card stat-pending">
             <h3>Pending Tasks</h3>
-            <p><strong>5</strong></p>
+            <p class="stat-number"><strong>5</strong></p>
           </article>
         </li>
         <li>
-          <article>
+          <article class="stat-card stat-overdue">
             <h3>Overdue Tasks</h3>
-            <p><strong>3</strong></p>
+            <p class="stat-number"><strong>3</strong></p>
           </article>
         </li>
       </ul>
     </section>
-
-    <hr>
 
     <!-- C. Task Creation Form -->
-    <section id="create-task">
+    <section id="create-task" class="section-block form-section">
       <h2>Create a New Task</h2>
-      <form action="#" method="post">
-        <fieldset>
+      <form class="task-form" action="#" method="post">
+        <fieldset class="form-group-box">
           <legend>Task Details</legend>
 
-          <p>
-            <label for="task-title">Task Title:</label><br>
+          <div class="form-field">
+            <label for="task-title">Task Title:</label>
             <input type="text" id="task-title" name="task_title" placeholder="Enter task title" required>
-          </p>
+          </div>
 
-          <p>
-            <label for="task-description">Description:</label><br>
-            <textarea id="task-description" name="task_description" rows="4" cols="40"
+          <div class="form-field">
+            <label for="task-description">Description:</label>
+            <textarea id="task-description" name="task_description" rows="4"
               placeholder="Enter task details..."></textarea>
-          </p>
+          </div>
 
-          <p>
-            <label for="task-due-date">Due Date:</label><br>
+          <div class="form-field">
+            <label for="task-due-date">Due Date:</label>
             <input type="date" id="task-due-date" name="task_due_date" required>
-          </p>
+          </div>
         </fieldset>
 
-        <fieldset>
+        <fieldset class="form-group-box">
           <legend>Classification and Status</legend>
 
-          <p>
-            <label for="task-priority">Priority:</label><br>
-            <select id="task-priority" name="task_priority">
-              <option value="low">Low</option>
-              <option value="medium" selected>Medium</option>
-              <option value="high">High</option>
-            </select>
-          </p>
+          <div class="form-row">
+            <div class="form-field">
+              <label for="task-priority">Priority:</label>
+              <select id="task-priority" name="task_priority">
+                <option value="low">Low</option>
+                <option value="medium" selected>Medium</option>
+                <option value="high">High</option>
+              </select>
+            </div>
 
-          <p>
-            <label for="task-category">Category:</label><br>
-            <select id="task-category" name="task_category">
-              <option value="personal">Personal</option>
-              <option value="education">Education</option>
-              <option value="work">Work</option>
-              <option value="health">Health</option>
-              <option value="other">Other</option>
-            </select>
-          </p>
+            <div class="form-field">
+              <label for="task-category">Category:</label>
+              <select id="task-category" name="task_category">
+                <option value="personal">Personal</option>
+                <option value="education">Education</option>
+                <option value="work">Work</option>
+                <option value="health">Health</option>
+                <option value="other">Other</option>
+              </select>
+            </div>
 
-          <p>
-            <label for="task-status">Status:</label><br>
-            <select id="task-status" name="task_status">
-              <option value="pending" selected>Pending</option>
-              <option value="in-progress">In Progress</option>
-              <option value="completed">Completed</option>
-            </select>
-          </p>
+            <div class="form-field">
+              <label for="task-status">Status:</label>
+              <select id="task-status" name="task_status">
+                <option value="pending" selected>Pending</option>
+                <option value="in-progress">In Progress</option>
+                <option value="completed">Completed</option>
+              </select>
+            </div>
+          </div>
 
-          <p>
+          <div class="form-checkbox">
             <input type="checkbox" id="task-reminder" name="task_reminder" value="yes">
             <label for="task-reminder">Set Task Reminder</label>
-          </p>
+          </div>
         </fieldset>
 
-        <p>
-          <button type="submit">Submit Task</button>
-        </p>
+        <button type="submit" class="btn btn-primary">Submit Task</button>
       </form>
     </section>
 
-    <hr>
-
     <!-- D. Task List -->
-    <section id="my-tasks">
+    <section id="my-tasks" class="section-block tasks-section">
       <h2>My Tasks</h2>
-      <table border="1">
+      <div class="table-wrapper">
+        <table class="task-table">
+          <thead>
+            <tr>
+              <th>Done</th>
+              <th>Task Title</th>
+              <th>Description</th>
+              <th>Due Date</th>
+              <th>Priority</th>
+              <th>Category</th>
+              <th>Status</th>
+              <th>Actions</th>
+            </tr>
+          </thead>
 
-        <thead>
-          <tr>
-            <th>Done</th>
-            <th>Task Title</th>
-            <th>Description</th>
-            <th>Due Date</th>
-            <th>Priority</th>
-            <th>Category</th>
-            <th>Status</th>
-            <th>Actions</th>
-          </tr>
-        </thead>
+          <tbody>
+            <tr>
+              <td><input type="checkbox" id="task-1-done" name="task_1_done"
+                  aria-label="Mark HTML Bootcamp Assignment as completed"></td>
+              <td class="task-title-cell">Complete HTML Bootcamp Assignment</td>
+              <td>Build the semantic HTML5 structure for the Personal Task Manager.</td>
+              <td>2026-12-11</td>
+              <td><span class="badge priority-high">High</span></td>
+              <td>Education</td>
+              <td><span class="badge status-progress">In Progress</span></td>
+              <td class="action-buttons">
+                <button type="button" class="btn btn-edit">Edit</button>
+                <button type="button" class="btn btn-delete">Delete</button>
+              </td>
+            </tr>
 
-        <tbody>
+            <tr class="task-completed">
+              <td><input type="checkbox" id="task-2-done" name="task_2_done" checked
+                  aria-label="Mark Weekly Grocery Shopping as completed"></td>
+              <td class="task-title-cell">Weekly Grocery Shopping</td>
+              <td>Buy vegetables, fruits, coffee beans, and whole grain bread.</td>
+              <td>2026-12-10</td>
+              <td><span class="badge priority-medium">Medium</span></td>
+              <td>Personal</td>
+              <td><span class="badge status-completed">Completed</span></td>
+              <td class="action-buttons">
+                <button type="button" class="btn btn-edit">Edit</button>
+                <button type="button" class="btn btn-delete">Delete</button>
+              </td>
+            </tr>
 
-          <tr>
-            <td><input type="checkbox" id="task-1-done" name="task_1_done"
-                aria-label="Mark HTML Bootcamp Assignment as completed"></td>
-            <td>Complete HTML Bootcamp Assignment</td>
-            <td>Build the semantic HTML5 structure for the Personal Task Manager.</td>
-            <td>2026-12-11</td>
-            <td>High</td>
-            <td>Education</td>
-            <td>In Progress</td>
-            <td>
+            <tr>
+              <td><input type="checkbox" id="task-3-done" name="task_3_done"
+                  aria-label="Mark Morning 5km Run as completed"></td>
+              <td class="task-title-cell">Morning 5km Run</td>
+              <td>Complete a 30-minute cardio session around the neighborhood.</td>
+              <td>2026-12-13</td>
+              <td><span class="badge priority-medium">Medium</span></td>
+              <td>Health</td>
+              <td><span class="badge status-pending">Pending</span></td>
+              <td class="action-buttons">
+                <button type="button" class="btn btn-edit">Edit</button>
+                <button type="button" class="btn btn-delete">Delete</button>
+              </td>
+            </tr>
 
-              <button type="button">Edit</button>
-              <button type="button">Delete</button>
+            <tr>
+              <td><input type="checkbox" id="task-4-done" name="task_4_done"
+                  aria-label="Mark Prepare Project Proposal Slides as completed"></td>
+              <td class="task-title-cell">Prepare Project Proposal Slides</td>
+              <td>Draft the Q1 web development roadmap for the team meeting.</td>
+              <td>2026-12-15</td>
+              <td><span class="badge priority-high">High</span></td>
+              <td>Work</td>
+              <td><span class="badge status-pending">Pending</span></td>
+              <td class="action-buttons">
+                <button type="button" class="btn btn-edit">Edit</button>
+                <button type="button" class="btn btn-delete">Delete</button>
+              </td>
+            </tr>
 
-            </td>
-          </tr>
-
-          <tr>
-            <td><input type="checkbox" id="task-2-done" name="task_2_done" checked
-                aria-label="Mark Weekly Grocery Shopping as completed"></td>
-            <td>Weekly Grocery Shopping</td>
-            <td>Buy vegetables, fruits, coffee beans, and whole grain bread.</td>
-            <td>2026-12-10</td>
-            <td>Medium</td>
-            <td>Personal</td>
-            <td>Completed</td>
-            <td>
-              <button type="button">Edit</button>
-              <button type="button">Delete</button>
-            </td>
-          </tr>
-
-          <tr>
-            <td><input type="checkbox" id="task-3-done" name="task_3_done"
-                aria-label="Mark Morning 5km Run as completed"></td>
-            <td>Morning 5km Run</td>
-            <td>Complete a 30-minute cardio session around the neighborhood.</td>
-            <td>2026-12-13</td>
-            <td>Medium</td>
-            <td>Health</td>
-            <td>Pending</td>
-            <td>
-              <button type="button">Edit</button>
-              <button type="button">Delete</button>
-            </td>
-          </tr>
-
-          <tr>
-            <td><input type="checkbox" id="task-4-done" name="task_4_done"
-                aria-label="Mark Prepare Project Proposal Slides as completed"></td>
-            <td>Prepare Project Proposal Slides</td>
-            <td>Draft the Q1 web development roadmap for the team meeting.</td>
-            <td>2026-12-15</td>
-            <td>High</td>
-            <td>Work</td>
-            <td>Pending</td>
-            <td>
-              <button type="button">Edit</button>
-              <button type="button">Delete</button>
-            </td>
-          </tr>
-
-          <tr>
-            <td><input type="checkbox" id="task-5-done" name="task_5_done"
-                aria-label="Mark Organize Old Books as completed"></td>
-            <td>Organize Old Books</td>
-            <td>Sort through old textbooks and set aside copies for local library donation.</td>
-            <td>2026-12-20</td>
-            <td>Low</td>
-            <td>Other</td>
-            <td>Pending</td>
-            <td>
-              <button type="button">Edit</button>
-              <button type="button">Delete</button>
-            </td>
-          </tr>
-
-        </tbody>
-      </table>
+            <tr>
+              <td><input type="checkbox" id="task-5-done" name="task_5_done"
+                  aria-label="Mark Organize Old Books as completed"></td>
+              <td class="task-title-cell">Organize Old Books</td>
+              <td>Sort through old textbooks and set aside copies for local library donation.</td>
+              <td>2026-12-20</td>
+              <td><span class="badge priority-low">Low</span></td>
+              <td>Other</td>
+              <td><span class="badge status-pending">Pending</span></td>
+              <td class="action-buttons">
+                <button type="button" class="btn btn-edit">Edit</button>
+                <button type="button" class="btn btn-delete">Delete</button>
+              </td>
+            </tr>
+          </tbody>
+        </table>
+      </div>
     </section>
 
-    <hr>
-
     <!-- E. Task Categories -->
-    <section id="categories">
+    <section id="categories" class="section-block categories-section">
       <h2>Task Categories</h2>
-      <dl>
-        <dt><strong>Personal</strong></dt>
-        <dd>Daily activities and personal responsibilities (e.g., grocery shopping, paying bills, household chores).
-        </dd>
+      <dl class="categories-grid">
+        <div class="category-card cat-personal">
+          <dt>Personal</dt>
+          <dd>Daily activities and personal responsibilities (e.g., grocery shopping, paying bills, household chores).
+          </dd>
+        </div>
 
-        <dt><strong>Education</strong></dt>
-        <dd>Assignments, studying, and academic activities (e.g., HTML bootcamp projects, reading documentation).</dd>
+        <div class="category-card cat-education">
+          <dt>Education</dt>
+          <dd>Assignments, studying, and academic activities (e.g., HTML bootcamp projects, reading documentation).</dd>
+        </div>
 
-        <dt><strong>Work</strong></dt>
-        <dd>Professional tasks and work-related responsibilities (e.g., team meetings, client reports, code reviews).
-        </dd>
+        <div class="category-card cat-work">
+          <dt>Work</dt>
+          <dd>Professional tasks and work-related responsibilities (e.g., team meetings, client reports, code reviews).
+          </dd>
+        </div>
 
-        <dt><strong>Health</strong></dt>
-        <dd>Exercise, fitness, and health-related activities (e.g., jogging, medical checkups, meal prep).</dd>
+        <div class="category-card cat-health">
+          <dt>Health</dt>
+          <dd>Exercise, fitness, and health-related activities (e.g., jogging, medical checkups, meal prep).</dd>
+        </div>
 
-        <dt><strong>Other</strong></dt>
-        <dd>Activities that do not belong to the categories above (e.g., volunteering, hobbies, miscellaneous errands).
-        </dd>
+        <div class="category-card cat-other">
+          <dt>Other</dt>
+          <dd>Activities that do not belong to the categories above (e.g., volunteering, hobbies, miscellaneous
+            errands).</dd>
+        </div>
       </dl>
     </section>
 
-    <hr>
-
     <!-- F. Task Search and Filtering -->
-    <section id="search-filter">
+    <section id="search-filter" class="section-block search-section">
       <h2>Search and Filter Tasks</h2>
-      <form action="#" method="get">
-        <p>
-          <label for="search-input">Search by Task Name:</label><br>
+      <form class="filter-bar" action="#" method="get">
+        <div class="filter-field">
+          <label for="search-input">Search by Task Name:</label>
           <input type="search" id="search-input" name="search_query" placeholder="Type task name...">
-        </p>
+        </div>
 
-        <p>
-          <label for="filter-category">Filter by Category:</label><br>
+        <div class="filter-field">
+          <label for="filter-category">Filter by Category:</label>
           <select id="filter-category" name="filter_category">
             <option value="all">All Categories</option>
             <option value="personal">Personal</option>
@@ -285,48 +285,43 @@
             <option value="health">Health</option>
             <option value="other">Other</option>
           </select>
-        </p>
+        </div>
 
-        <p>
-          <label for="filter-status">Filter by Status:</label><br>
+        <div class="filter-field">
+          <label for="filter-status">Filter by Status:</label>
           <select id="filter-status" name="filter_status">
             <option value="all">All Statuses</option>
             <option value="pending">Pending</option>
             <option value="in-progress">In Progress</option>
             <option value="completed">Completed</option>
           </select>
-        </p>
+        </div>
 
-        <p>
-          <button type="submit">Apply Filters</button>
-        </p>
+        <button type="submit" class="btn btn-primary filter-btn">Apply Filters</button>
       </form>
     </section>
 
-    <hr>
-
     <!-- About Section -->
-    <section id="about">
+    <section id="about" class="section-block about-section">
       <h2>About TaskFlow</h2>
       <p>TaskFlow is a Personal Task Manager web application built with semantic HTML5 during the HTML Bootcamp to
         organize daily activities and track progress.</p>
     </section>
   </main>
 
-  <hr>
-
   <!-- G. Footer -->
-  <footer>
-    <p><strong>TaskFlow</strong> Personal Task Manager</p>
-    <p>&copy; 2026 TaskFlow. All rights reserved.</p>
-    <p>Developed by: <strong>Kussito</strong></p>
-    <p>Contact: <a href="mailto:your.email@example.com">kussito675@example.com</a></p>
+  <footer class="site-footer">
+    <div class="container footer-inner">
+      <div class="footer-brand">
+        <p><strong>TaskFlow</strong> Personal Task Manager</p>
+        <p>&copy; 2026 TaskFlow. All rights reserved.</p>
+      </div>
+      <div class="footer-credits">
+        <p>Developed by: <strong>Kussito</strong></p>
+        <p>Contact: <a href="mailto:kussito675@example.com">kussito675@example.com</a></p>
+      </div>
+    </div>
   </footer>
-
-</body>
-
-</html>
-
 
 </body>
 
