@@ -1,10 +1,12 @@
 <!DOCTYPE html>
 <html lang="en">
+
 <head>
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
   <title>TaskFlow - Personal Task Manager</title>
 </head>
+
 <body>
 
   <!-- A. Header and Navigation -->
@@ -26,7 +28,16 @@
       <p>Role: Bootcamp Student</p>
     </section>
   </header>
- <ul>
+  <hr>
+
+  <main>
+    <!-- B. Dashboard Overview -->
+
+    <section id="dashboard">
+      <h2>Dashboard Overview</h2>
+      <p>Here is a summary of your current task progress:</p>
+
+      <ul>
         <li>
           <article>
             <h3>Total Tasks</h3>
@@ -54,6 +65,77 @@
       </ul>
     </section>
   </main>
+  <hr>
+
+  <!-- C. Task Creation Form -->
+  <section id="create-task">
+    <h2>Create a New Task</h2>
+    <form action="#" method="post">
+      <fieldset>
+        <legend>Task Details</legend>
+
+        <p>
+          <label for="task-title">Task Title:</label><br>
+          <input type="text" id="task-title" name="task_title" placeholder="Enter task title" required>
+        </p>
+
+        <p>
+          <label for="task-description">Description:</label><br>
+          <textarea id="task-description" name="task_description" rows="4" cols="40"
+            placeholder="Enter task details..."></textarea>
+        </p>
+
+        <p>
+          <label for="task-due-date">Due Date:</label><br>
+          <input type="date" id="task-due-date" name="task_due_date" required>
+        </p>
+      </fieldset>
+
+      <fieldset>
+        <legend>Classification and Status</legend>
+
+        <p>
+          <label for="task-priority">Priority:</label><br>
+          <select id="task-priority" name="task_priority">
+            <option value="low">Low</option>
+            <option value="medium" selected>Medium</option>
+            <option value="high">High</option>
+          </select>
+        </p>
+
+        <p>
+          <label for="task-category">Category:</label><br>
+          <select id="task-category" name="task_category">
+            <option value="personal">Personal</option>
+            <option value="education">Education</option>
+            <option value="work">Work</option>
+            <option value="health">Health</option>
+            <option value="other">Other</option>
+          </select>
+        </p>
+
+        <p>
+          <label for="task-status">Status:</label><br>
+          <select id="task-status" name="task_status">
+            <option value="pending" selected>Pending</option>
+            <option value="in-progress">In Progress</option>
+            <option value="completed">Completed</option>
+          </select>
+        </p>
+
+        <p>
+          <input type="checkbox" id="task-reminder" name="task_reminder" value="yes">
+          <label for="task-reminder">Set Task Reminder</label>
+        </p>
+      </fieldset>
+
+      <p>
+        <button type="submit">Submit Task</button>
+      </p>
+    </form>
+  </section>
+  </main>
 
 </body>
+
 </html>
