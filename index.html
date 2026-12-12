@@ -257,6 +257,45 @@
       </dl>
     </section>
 
+        <hr>
+
+    <!-- F. Task Search and Filtering -->
+    <section id="search-filter">
+      <h2>Search and Filter Tasks</h2>
+      <form action="#" method="get">
+        <p>
+          <label for="search-input">Search by Task Name:</label><br>
+          <input type="search" id="search-input" name="search_query" placeholder="Type task name...">
+        </p>
+
+        <p>
+          <label for="filter-category">Filter by Category:</label><br>
+          <select id="filter-category" name="filter_category">
+            <option value="all">All Categories</option>
+            <option value="personal">Personal</option>
+            <option value="education">Education</option>
+            <option value="work">Work</option>
+            <option value="health">Health</option>
+            <option value="other">Other</option>
+          </select>
+        </p>
+
+        <p>
+          <label for="filter-status">Filter by Status:</label><br>
+          <select id="filter-status" name="filter_status">
+            <option value="all">All Statuses</option>
+            <option value="pending">Pending</option>
+            <option value="in-progress">In Progress</option>
+            <option value="completed">Completed</option>
+          </select>
+        </p>
+
+        <p>
+          <button type="submit">Apply Filters</button>
+        </p>
+      </form>
+    </section>
+
 
 </body>
 
